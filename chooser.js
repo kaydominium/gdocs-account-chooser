@@ -18,6 +18,17 @@
   }
   targetEl.textContent = target.hostname + target.pathname;
 
+  // Google's "add account" sign-in. When it finishes, Google opens the original link,
+  // which comes back to this chooser with the new account in the list.
+  const addBtn = document.getElementById("add");
+  addBtn.hidden = false;
+  addBtn.onclick = () => {
+    const url = new URL("https://accounts.google.com/AddSession");
+    url.searchParams.set("continue", target.href);
+    // assign() (not replace) so Back returns to this chooser.
+    location.assign(url.href);
+  };
+
   // authuser accepts either an account index ("0") or the account's email.
   async function open(authuser) {
     const url = new URL(target.href);
