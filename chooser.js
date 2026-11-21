@@ -46,29 +46,16 @@
   }
 
   // The accounts signed in to this browser, from the same list Google's account switcher uses.
-  // Google has several forms of this endpoint; try each until one answers.
-  const LIST_ACCOUNTS_REQUESTS = [
-    { url: "https://accounts.google.com/ListAccounts?json=standard&source=ogb&md=1&cc=1&mn=1&mo=1", method: "GET" },
-    { url: "https://accounts.google.com/ListAccounts?gpsia=1&source=ChromiumBrowser&json=standard", method: "POST" }
-  ];
+  const LIST_ACCOUNTS_URL = "https://accounts.google.com/ListAccounts?gpsia=1&source=ChromiumBrowser&json=standard";
 
   async function getAccounts() {
-    let lastError;
-    for (const req of LIST_ACCOUNTS_REQUESTS) {
-      try {
-        const res = await fetch(req.url, { method: req.method, credentials: "include" });
-        const text = await res.text();
-        if (!res.ok) throw new Error(`${req.method} ${req.url} → HTTP ${res.status}: ${text.slice(0, 300)}`);
-        const data = JSON.parse(text.replace(/^\)\]\}'\s*/, ""));
-        return (data[1] || [])
-          .map((a) => ({ name: a[2] || "", email: a[3] || "", avatar: a[4] || "" }))
-          .filter((a) => a.email);
-      } catch (err) {
-        console.warn(err);
-        lastError = err;
-      }
-    }
-    throw lastError;
+    const res = await fetch(LIST_ACCOUNTS_URL, { method: "POST", credentials: "include" });
+    const text = await res.text();
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0, 300)}`);
+    const data = JSON.parse(text.replace(/^\)\]\}'\s*/, ""));
+    return (data[1] || [])
+      .map((a) => ({ name: a[2] || "", email: a[3] || "", avatar: a[4] || "" }))
+      .filter((a) => a.email);
   }
 
   let accounts = [];
