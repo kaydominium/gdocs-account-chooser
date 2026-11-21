@@ -1,13 +1,17 @@
 {
   "manifest_version": 3,
   "name": "Google Docs Account Chooser",
-  "version": "0.2",
+  "version": "0.3",
   "description": "Choose which Google account to use before a Google Docs or Drive link is opened.",
   "background": {
     "service_worker": "background.js"
   },
   "permissions": ["declarativeNetRequest"],
-  "host_permissions": ["https://docs.google.com/*", "https://drive.google.com/*"],
+  "host_permissions": [
+    "https://docs.google.com/*",
+    "https://drive.google.com/*",
+    "https://accounts.google.com/*"
+  ],
   "web_accessible_resources": [
     {
       "resources": ["chooser.html"],

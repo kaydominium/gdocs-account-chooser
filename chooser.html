@@ -23,13 +23,21 @@
     }
     button:hover, button:focus-visible { background: #e8f0fe; outline: none; }
     button.cancel { color: #5f6368; font-weight: 400; margin-bottom: 0; }
+    .muted { margin: 0 0 12px 0; font-size: 13px; color: #5f6368; }
+    button.acc { display: flex; align-items: center; gap: 12px; text-align: left; }
+    .acc img, .acc .ph { width: 32px; height: 32px; border-radius: 50%; flex: none; background: #dadce0; }
+    .acc .text { display: flex; flex-direction: column; min-width: 0; }
+    .acc .name { color: #1f1f1f; }
+    .acc .email { color: #5f6368; font-size: 12px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
+    kbd { margin-left: auto; font: 11px system-ui; color: #5f6368; border: 1px solid #dadce0; border-radius: 4px; padding: 1px 5px; }
+    kbd:empty { display: none; }
   </style>
 </head>
 <body>
   <div class="box" role="dialog" aria-label="Choose a Google account">
     <h3>Choose an account to open this link:</h3>
     <p class="target" id="target"></p>
-    <div id="accounts"></div>
+    <div id="accounts"><p class="muted">Loading your Google accounts…</p></div>
     <button class="cancel" id="cancel">Cancel (Esc)</button>
   </div>
   <script src="chooser.js"></script>
